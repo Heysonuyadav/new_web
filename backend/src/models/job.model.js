@@ -37,19 +37,21 @@ const jobSchema = new mongoose.Schema({
     },
     createdby: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'userId',
-        
+        ref: 'Usermodel',
+
     },
-    // application: {
-    //     type: mongoose.Schema.Types.ObjectId,
-    //     ref: 'Application',
-    // },
-    experience:{
-        type:String,
-        required:true
+    applicant: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Application',
+        }
+    ],
+    experience: {
+        type: String,
+        required: true
     }
 
-},{ timestamps: true });
+}, { timestamps: true });
 
 const Job = mongoose.model('Job', jobSchema);
 

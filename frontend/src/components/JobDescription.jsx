@@ -106,7 +106,7 @@ const JobDescription = () => {
                         accept=".pdf,.doc,.docx"
                         onChange={handleFileChange}
                         disabled={isApplied || isLoading}
-                        className="border p-2 rounded w-full sm:w-auto"
+                        className="flex items-center justify-center border border-gray-300 p-2 hover:bg-black hover:text-white  rounded-full text-center w-2 sm:w-auto"
                     />
 
                     <Button

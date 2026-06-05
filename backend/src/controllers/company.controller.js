@@ -3,44 +3,44 @@ import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/coudinary.js";
 
 export async function registerCompany(req, res) {
-  try {
-    console.log("REQ BODY:", req.body);
+    try {
+        console.log("REQ BODY:", req.body);
 
-    const { name } = req.body;
+        const { name } = req.body;
 
-    if (!name) {
-      return res.status(400).json({
-        message: "Company name is required",
-        success: false,
-      });
+        if (!name) {
+            return res.status(400).json({
+                message: "Company name is required",
+                success: false,
+            });
+        }
+
+        const company = await companyModel.findOne({ name });
+        if (company) {
+            return res.status(400).json({
+                message: "This company is already registered",
+                success: false,
+            });
+        }
+
+        const newCompany = await companyModel.create({
+            name,
+            userid: req.user._id,
+        });
+
+        return res.status(201).json({
+            message: "Company registered successfully",
+            success: true,
+            company: newCompany,
+        });
+
+    } catch (err) {
+        console.error("Error in registerCompany:", err);
+        res.status(500).json({
+            message: "Internal server error",
+            success: false,
+        });
     }
-
-    const company = await companyModel.findOne({ name });
-    if (company) {
-      return res.status(400).json({
-        message: "This company is already registered",
-        success: false,
-      });
-    }
-
-    const newCompany = await companyModel.create({
-      name,
-      userid: req.user._id,
-    });
-
-    return res.status(201).json({
-      message: "Company registered successfully",
-      success: true,
-      company: newCompany,
-    });
-
-  } catch (err) {
-    console.error("Error in registerCompany:", err);
-    res.status(500).json({
-      message: "Internal server error",
-      success: false,
-    });
-  }
 }
 
 
@@ -62,9 +62,9 @@ export async function getcompany(req, res) {
             success: true
         })
     } catch (err) {
-        console.log("Error fetching companies",err);
+        console.log("Error fetching companies", err);
         return res.status(500).json({
-            message:"Internal server error",
+            message: "Internal server error",
             success: false
         })
     }
@@ -74,10 +74,10 @@ export async function getcompanyById(req, res) {
     try {
         const companyId = req.params.id;
         const company = await companyModel.findById(companyId)
-        if (company) {
+        if (!company) {
             return res.status(404).json({
                 message: "company not found",
-                success: true
+                success: false
             })
         }
         return res.status(200).json({
@@ -86,6 +86,10 @@ export async function getcompanyById(req, res) {
         })
     } catch (err) {
         console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
     }
 
 }

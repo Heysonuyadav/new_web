@@ -42,7 +42,11 @@ export async function AplyJob(req, res) {
         })
 
     } catch (err) {
-        console.log(err)
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
     }
 
 }
@@ -54,7 +58,7 @@ export async function getAppliedJobs(req, res) {
         const applications = await Application.find({ applicant: userId })
             .sort({ createdAt: -1 })
             .populate({
-                path: 'job',  
+                path: 'job',
                 options: { sort: { createdAt: -1 } },
                 populate: {
                     path: 'companyId',
@@ -90,7 +94,7 @@ export async function getApplicant(req, res) {
         const jobId = req.params.id;
         const job = await Job.findById(jobId).populate({
             path: 'application',
-            options: { sort:{ createdAt: -1 }  },
+            options: { sort: { createdAt: -1 } },
             populate: {
                 path: 'applicant'
             }
@@ -105,7 +109,7 @@ export async function getApplicant(req, res) {
         return res.status(200).json({
             job,
             success: true,
-            message:"not applied"
+            message: "not applied"
         })
     } catch (err) {
         console.log(err)
